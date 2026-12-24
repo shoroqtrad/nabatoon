@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798138561|11895211';
+const CACHE_VERSION = '1798140855|12691063';
 /** @type {string} */
 const CACHE_PREFIX = 'Nabatoon-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
