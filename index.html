@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نبطون: تنزيل اللعبة</title>
+<meta name="description" content="لعبة جري بين مواقع الأردن الأثرية. نسخة تجريبية للأندرويد والآيفون.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a63d2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نبطون">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="play/index.144x144.png">
+<link rel="apple-touch-icon" href="play/index.180x180.png">
+<script>
+  // من أيقونة الشاشة الرئيسية تفتح اللعبة مباشرة
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('play/index.html');
+  const agent = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  document.documentElement.dataset.phone = /Android/.test(agent) ? 'android' : apple ? 'iphone' : 'none';
+  document.documentElement.dataset.offline = isSecureContext ? 'yes' : 'no';
+</script>
+<style>
+  @font-face { font-family: "Noto Sans Arabic"; src: url(font.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --rose: #a63d2f; --deep: #7d2a20; --paper: #f6ead7; --ink: #2b1a14; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--rose); color: var(--paper); font: 400 1.0625rem/1.75 "Noto Sans Arabic", system-ui, sans-serif; }
+  .scene { display: block; width: 100%; height: min(46svh, 34rem); object-fit: cover; object-position: 50% 45%; background: #c98a63; }
+  .shmagh { height: 28px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Cpath fill='%23c8202c' d='M6 6h16v16H6zM2 2h4v4H2zM22 2h4v4h-4zM2 22h4v4H2zM22 22h4v4h-4zM12 0h4v6h-4zM12 22h4v6h-4zM0 12h6v4H0zM22 12h6v4h-6z'/%3E%3C/svg%3E") 50% 0; }
+  main { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.25; }
+  .lead { font-size: 1.1875rem; line-height: 1.7; margin-bottom: 1.25rem; text-wrap: pretty; }
+  section { margin-bottom: 2rem; }
+  h2 { font-size: 1.375rem; font-weight: 800; line-height: 1.5; margin-bottom: .5rem; }
+  .get { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; padding: .75rem 1.25rem; margin: .5rem 0 1rem; border-radius: .75rem; background: var(--paper); color: var(--ink); font-size: 1.25rem; font-weight: 800; text-decoration: none; }
+  .get small { font-size: 1rem; font-weight: 500; }
+  .get:active { background: #e3d2b4; }
+  @media (hover: hover) { .get:hover { background: #fff; } .play:hover { color: #fff; } }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  ol { padding-inline-start: 1.5rem; }
+  li { padding-inline-start: .25rem; margin-bottom: .5rem; }
+  li::marker { font-weight: 800; }
+  .share { width: 1.375em; height: 1.375em; vertical-align: -.35em; margin-inline: .15em; }
+  .note { margin-top: .75rem; }
+  .play { color: var(--paper); font-weight: 700; text-underline-offset: .3em; padding: .5rem 0; align-self: flex-start; }
+  .desk, [data-phone=none] .phone, [data-offline=no] .offline, [data-offline=yes] .home { display: none; }
+  [data-phone=none] .desk { display: block; margin-bottom: 1.75rem; font-weight: 700; }
+  [data-phone=iphone] .iphone { order: 1; } [data-phone=iphone] .android { order: 2; } [data-phone=iphone] .play { order: 3; }
+  @media (min-width: 60rem) and (orientation: landscape) {
+    body { display: grid; grid-template-columns: 1fr 28px 1fr; min-height: 100vh; }
+    .scene { height: 100vh; position: sticky; top: 0; }
+    .shmagh { height: auto; }
+    main { padding-top: 4rem; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<img class="scene" src="scene.jpg" alt="بطل اللعبة يحمل الزوادة في السيق، وبجانبه العنزة زعتر" width="1075" height="1190" fetchpriority="high">
+<div class="shmagh"></div>
+<main>
+  <h1 translate="no">نبطون</h1>
+  <p class="lead">اركض من السيق لوادي رم، وانتبه على الزوادة من زعتر.</p>
+  <p class="desk">افتح هذه الصفحة من الهاتف لتنزيل اللعبة.</p>
+
+  <section class="android">
+    <h2>أندرويد</h2>
+    <a class="get" href="nabatoon.apk" download>نزّل اللعبة <small>93&nbsp;ميغابايت</small></a>
+    <ol>
+      <li>إذا نبّهك كروم من نوع الملف، اختر التنزيل على أي حال.</li>
+      <li>افتح الملف بعد ما يكتمل التنزيل.</li>
+      <li>إذا طلب الهاتف السماح لكروم بتثبيت التطبيقات، فعّل السماح ثم ارجع واضغط تثبيت.</li>
+    </ol>
+    <p class="note">التنبيهات تظهر لأن النسخة تجريبية وليست على متجر Google. تحتاج أندرويد 7 أو أحدث.</p>
+  </section>
+
+  <section class="iphone">
+    <h2>آيفون</h2>
+    <ol>
+      <li>اضغط زر المشاركة <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg> في كروم أو Safari.</li>
+      <li>اختر "إضافة إلى الشاشة الرئيسية"، ثم "إضافة".</li>
+      <li>افتح نبطون من الشاشة الرئيسية وانتظر التنزيل أول مرة، وحجمه 98&nbsp;ميغابايت.</li>
+    </ol>
+    <p class="note offline">بعد أول فتح تعمل اللعبة بلا إنترنت.</p>
+    <p class="note home">من هذا الرابط تعمل اللعبة على شبكة البيت فقط، والكمبيوتر شغال.</p>
+  </section>
+
+  <a class="play" href="play/index.html">العب في المتصفح بلا تثبيت</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "نبطون",
+  "short_name": "نبطون",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "play/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a63d2f",
+  "theme_color": "#a63d2f",
+  "icons": [
+    {"src": "play/index.144x144.png", "sizes": "144x144", "type": "image/png"},
+    {"src": "play/index.180x180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "play/index.512x512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
