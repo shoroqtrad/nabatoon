@@ -123,6 +123,8 @@ html, body { background: #7d2a20; }
 #promo.slow .gone, #promo.slow .coin { transition: transform 30s cubic-bezier(.1, .6, .3, 1); }
 #promo small { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
 #promo.poster .foot { display: none; }
+#promo .listen { display: block; height: 1.7em; font-size: 17px; font-weight: 700; opacity: 0; transition: opacity .3s ease-out; }
+#promo .listen.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #promo.go .scene { animation-name: show, none; } }
 </style>
 <div id="promo">
@@ -142,8 +144,62 @@ html, body { background: #7d2a20; }
 		</div>
 		<div class="road" role="progressbar" aria-label="تحميل اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="gone"></div><img class="coin" src="promo/dinar.png" alt="" onerror="this.hidden = true"></div>
 		<small></small>
+		<span class="listen">المس الشاشة لتسمع الموسيقى</span>
 	</div>
 </div>
+<script>
+// لحن البداية: يبدأ هنا قبل أن تصل اللعبة، وتوقفه اللعبة عند أول جولة. المتصفح قد يمنعه حتى أول لمسة
+window.theme = (() => {
+	const START = 1, LENGTH = 25.714286, LOUD = .3;  // المقطع يعيد نفسه كل LENGTH ثانية، فأي نقطة بداية تصلح للتكرار
+	const key = 'nabatoon-music';
+	const Context = window.AudioContext || window.webkitAudioContext;
+	const hint = document.querySelector('#promo .listen');
+	let allowed = localStorage.getItem(key) !== 'off', wanted = true, sound, volume, source;
+	if (!Context) return { set() {} };
+	const tell = () => hint.classList.toggle('on', !!source && allowed && wanted && sound.state !== 'running');
+	const update = () => {
+		if (!sound) return;
+		const on = allowed && wanted;
+		volume.gain.cancelScheduledValues(sound.currentTime);
+		volume.gain.setTargetAtTime(on ? LOUD : 0, sound.currentTime, on ? .15 : .5);
+		if (on && !document.hidden) sound.resume().then(tell).catch(() => {});
+		else if (document.hidden) sound.suspend();
+		tell();
+	};
+	const open = async () => {
+		sound = new Context();
+		volume = sound.createGain();
+		volume.gain.value = 0;
+		volume.connect(sound.destination);
+		sound.onstatechange = tell;
+		const file = await (await fetch('promo/theme.mp3')).arrayBuffer();
+		const tune = await new Promise((done, failed) => sound.decodeAudioData(file, done, failed));
+		if (!sound) return;  // بدأت الجولة قبل أن يجهز اللحن
+		source = sound.createBufferSource();
+		source.buffer = tune;
+		source.loop = true;
+		source.loopStart = START;
+		source.loopEnd = START + LENGTH;
+		source.connect(volume);
+		source.start(0, START);
+		update();
+		setTimeout(tell, 400);
+	};
+	if (allowed) open().catch(console.warn);
+	for (const touch of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(touch, () => { if (wanted && allowed) update(); }, { capture: true, passive: true });
+	document.addEventListener('visibilitychange', update);
+	return {
+		set: (music, theme) => {  // تناديها اللعبة
+			localStorage.setItem(key, music ? 'on' : 'off');
+			allowed = music;
+			wanted = theme;
+			if (allowed && wanted && !sound) open().catch(console.warn);
+			update();
+			if (!theme && sound) setTimeout(() => { if (!wanted) { sound.close(); sound = source = null; } }, 2500);
+		},
+	};
+})();
+</script>
 <script id="promo-code">
 const promo = (() => {
 	const root = document.getElementById('promo');
@@ -235,7 +291,7 @@ const readyToLoad = (async () => {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":65630120,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":67206912,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
